@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Ndops's Converter — Media converter</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="/" aria-label="Ndops's Converter home"><span class="brand-icon">▶</span>Ndops's <span>Converter</span></a>
+  <a class="help-link" href="#how-it-works">How it works <span>↗</span></a>
+</header>
+<main>
+  <section class="intro">
+    <div class="eyebrow"><span></span> MEDIA CONVERTER</div>
+    <h1>Convert your media.<br><em>Keep what matters.</em></h1>
+    <p>Turn your videos into audio or portable video files in a few simple steps.</p>
+  </section>
+  <section class="converter" aria-label="Media converter">
+    <form id="convert-form">
+      <label for="source">YouTube link <span class="optional">Optional reference</span></label>
+      <div class="input-row"><span class="link-icon" aria-hidden="true">↗</span><input id="source" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"><button type="button" id="paste" class="paste">Paste</button></div>
+      <label for="file">Media file</label>
+      <div class="upload" id="drop-zone">
+        <input id="file" type="file" accept="audio/*,video/*,.mkv,.webm,.mov,.avi,.m4a" required>
+        <div class="upload-icon" aria-hidden="true">↑</div>
+        <div><strong id="file-name">Choose a video or audio file</strong><small id="file-detail">or drag and drop here · up to 250 MB</small></div>
+        <span class="browse">Browse</span>
+      </div>
+      <fieldset><legend>Output format</legend>
+        <div class="formats">
+          <label class="format"><input type="radio" name="format" value="mp3" checked><span class="format-icon audio-icon">♫</span><span><strong>MP3</strong><small>Audio only</small></span><span class="radio"></span></label>
+          <label class="format"><input type="radio" name="format" value="mp4"><span class="format-icon video-icon">▷</span><span><strong>MP4</strong><small>Video + audio</small></span><span class="radio"></span></label>
+        </div>
+      </fieldset>
+      <button class="convert-button" id="convert" type="submit">Convert file <span>→</span></button>
+      <div id="status" role="status" aria-live="polite" hidden></div>
+      <a id="download" class="download" hidden>↓ Download converted file</a>
+      <p class="note">Use media you own or have permission to convert. A source link can help identify your file.</p>
+    </form>
+  </section>
+  <section id="how-it-works" class="steps">
+    <h2>Three steps. One file.</h2>
+    <div class="step-grid">
+      <article><span class="step-icon">↑</span><h3>Add your media</h3><p>Upload a video or audio file from your device.</p></article>
+      <article><span class="step-icon">⇄</span><h3>Choose a format</h3><p>Pick MP3 for audio or MP4 for video.</p></article>
+      <article><span class="step-icon">↓</span><h3>Download</h3><p>Save your converted file to your device.</p></article>
+    </div>
+  </section>
+</main>
+<footer><span>© Ndops's Converter</span><span>Simple media conversion.</span></footer>
+</body>
+</html>
