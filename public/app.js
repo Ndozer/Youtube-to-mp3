@@ -1,4 +1,4 @@
-﻿const form = document.querySelector('#convert-form');
+const form = document.querySelector('#convert-form');
 const source = document.querySelector('#source');
 const file = document.querySelector('#file');
 const status = document.querySelector('#status');
@@ -6,6 +6,7 @@ const download = document.querySelector('#download');
 const button = document.querySelector('#convert');
 const dropZone = document.querySelector('#drop-zone');
 let downloadUrl;
+const browserMode = document.documentElement.dataset.converter === 'browser';
 
 function showStatus(message, type = '') {
   status.hidden = false;
@@ -54,12 +55,19 @@ form.addEventListener('submit', async event => {
   download.hidden = true;
   button.disabled = true;
   button.textContent = 'Converting…';
-  showStatus('Uploading and converting your media. Please keep this page open.');
+  showStatus(browserMode ? 'Preparing your browser converter. Please keep this page open.' : 'Uploading and converting your media. Please keep this page open.');
   const format = new FormData(form).get('format');
   try {
-    const response = await fetch('/api/convert?format=' + format, { method: 'POST', body: selected });
-    if (!response.ok) throw new Error((await response.json()).error);
-    downloadUrl = URL.createObjectURL(await response.blob());
+    let converted;
+    if (browserMode) {
+      const { convertInBrowser } = await import('./browser-convert.js');
+      converted = await convertInBrowser(selected, format, showStatus);
+    } else {
+      const response = await fetch('/api/convert?format=' + format, { method: 'POST', body: selected });
+      if (!response.ok) throw new Error((await response.json()).error);
+      converted = await response.blob();
+    }
+    downloadUrl = URL.createObjectURL(converted);
     download.href = downloadUrl;
     download.download = selected.name.replace(/\.[^.]+$/, '') + '.' + format;
     download.hidden = false;

@@ -38,3 +38,7 @@ Temporary files are removed after processing. Use media you own or have permissi
 The repository includes a Dockerfile with Node.js and FFmpeg and a Render Blueprint for a free web service. Connect the repository in Render and deploy the Blueprint. The container uses the hosting provider's PORT and listens on all container interfaces.
 
 Free hosting may take time to wake after inactivity.
+
+## GitHub Pages
+
+The GitHub Actions workflow deploys a browser-based version to [GitHub Pages](https://ndozer.github.io/Youtube-to-mp3/). It uses FFmpeg WebAssembly to convert uploaded media inside the browser. Media files stay on your device, and the first conversion downloads the converter engine. Browser memory and processing speed may limit large files.
