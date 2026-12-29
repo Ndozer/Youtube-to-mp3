@@ -32,3 +32,9 @@ Open [http://localhost:3000](http://localhost:3000).
 - **FFMPEG_PATH** — optional path to the FFmpeg executable.
 
 Temporary files are removed after processing. Use media you own or have permission to convert.
+
+## Hosting
+
+The repository includes a Dockerfile with Node.js and FFmpeg and a Render Blueprint for a free web service. Connect the repository in Render and deploy the Blueprint. The container uses the hosting provider's PORT and listens on all container interfaces.
+
+Free hosting may take time to wake after inactivity.

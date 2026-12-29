@@ -9,6 +9,7 @@ import { Transform } from 'node:stream';
 
 const MAX_SIZE = 250 * 1024 * 1024;
 const port = Number(process.env.PORT || 3000);
+const host = process.env.HOST || '127.0.0.1';
 const bundled = await import('ffmpeg-static').catch(() => null);
 const ffmpeg = process.env.FFMPEG_PATH || bundled?.default || 'ffmpeg';
 const assets = new Map([
@@ -95,4 +96,4 @@ http.createServer(async (req, res) => {
   } catch {
     fail(res, 500, 'Something went wrong. Try again.');
   }
-}).listen(port, '127.0.0.1', () => console.log("Ndops's Converter is running at http://localhost:" + port));
+}).listen(port, host, () => console.log("Ndops's Converter is running at http://localhost:" + port));
